@@ -452,9 +452,10 @@ impl StdioConn {
         }
     }
 
-    /// Ultime righe di stderr, se il processo è già finito (altrimenti non aspetta).
+    /// Ultime righe di stderr, se il processo è finito. Si aspetta un attimo: stdout si chiude
+    /// poco prima che il processo risulti terminato, e senza attesa il messaggio andrebbe perso.
     async fn stderr_tail(&mut self) -> String {
-        if !matches!(self.child.try_wait(), Ok(Some(_))) {
+        if !matches!(tokio::time::timeout(Duration::from_millis(500), self.child.wait()).await, Ok(Ok(_))) {
             return String::new();
         }
         let Some(handle) = self.stderr.take() else { return String::new() };
