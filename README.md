@@ -1,5 +1,10 @@
 # Missiva
 
+[![Test](https://github.com/euschi/missiva_client_email/actions/workflows/test.yml/badge.svg?branch=develop)](https://github.com/euschi/missiva_client_email/actions/workflows/test.yml?query=branch%3Adevelop)
+![coverage backend](https://github.com/euschi/missiva_client_email/raw/badges/coverage-backend.svg)
+[![versione](https://img.shields.io/github/v/tag/euschi/missiva_client_email?sort=date&label=versione&color=blue)](https://github.com/euschi/missiva_client_email/tags)
+![Tauri 2](https://img.shields.io/badge/Tauri-2-blue)
+
 Client email per Linux con posta in arrivo unificata: più account Google, Microsoft e IMAP/SMTP in un'unica finestra. Interfaccia "Inchiostro & Carta" ricavata dal design su Claude Design.
 
 Stack: [Tauri 2](https://tauri.app) (backend Rust) + React 19 + TypeScript + Vite.
